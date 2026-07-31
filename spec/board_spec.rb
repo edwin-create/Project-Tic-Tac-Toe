@@ -1,7 +1,9 @@
+# frozen_string_literal: true
+
 require_relative '../lib/board'
 
 describe Board do
-  let(:board) { Board.new }
+  let(:board) { described_class.new }
 
   describe '#initialize' do
     it 'initializes the board with cells numbered 1 through 9' do

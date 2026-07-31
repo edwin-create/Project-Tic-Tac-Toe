@@ -45,33 +45,33 @@ class Game
                         @player1
                       end
   end
-end
 
-def fetch_player_input
-  loop do
-    @current_player.player_move
-    input = gets.chomp
-    index = input.to_i - 1
-    return index if index.between?(0, 8) && @board.valid_move?(index)
+  def fetch_player_input
+    loop do
+      @current_player.player_move
+      input = gets.chomp
+      index = input.to_i - 1
+      return index if index.between?(0, 8) && @board.valid_move?(index)
 
-    puts 'Invalid move or spot taken. Please choose an available number (1-9).'
+      puts 'Invalid move or spot taken. Please choose an available number (1-9).'
+    end
   end
-end
 
-def draw?
-  @board.grid_full? && !win_condition_met?
-end
+  def draw?
+    @board.grid_full? && !win_condition_met?
+  end
 
-def win_condition_met?
-  # List all possible winning combinations.
-  winning_combinations = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Rows
-    [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Columns
-    [0, 4, 8], [2, 4, 6]              # Diagonals
-  ]
-  winning_combinations.any? do |combo|
-    combo.all? do |index|
-      @board.grid[index] == @current_player.marker
+  def win_condition_met?
+    # List all possible winning combinations.
+    winning_combinations = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],  # Rows
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],  # Columns
+      [0, 4, 8], [2, 4, 6]              # Diagonals
+    ]
+    winning_combinations.any? do |combo|
+      combo.all? do |index|
+        @board.grid[index] == @current_player.marker
+      end
     end
   end
 end

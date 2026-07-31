@@ -1,4 +1,70 @@
-
 require_relative '../lib/game'
-require_relative '../lib/board'
-require_relative '../lib/player'
+describe Game do
+  let(:game) { Game.new }
+
+  describe '#initialize' do
+    it 'initializes the game correctly' do # rubocop:disable RSpec/MultipleExpectations
+      expect(game.player1).to be_a(Player)
+      expect(game.player1.name).to eq('Player 1')
+      expect(game.player1.marker).to eq('X')
+
+      expect(game.player2).to be_a(Player)
+      expect(game.player2.name).to eq('Player 2')
+      expect(game.player2.marker).to eq('O')
+
+      expect(game.board).to be_a(Board)
+      expect(game.current_player).to eq(game.player1)
+    end
+  end
+
+  describe '#switch_player' do
+    it 'switches from player1 to player2' do
+      game.switch_player
+
+      expect(game.current_player).to eq(game.player2)
+    end
+
+    it 'switches from player2 to player1' do
+      game.switch_player
+      game.switch_player
+
+      expect(game.current_player).to eq(game.player1)
+    end
+  end
+
+  describe '#win_condition_met?' do
+    it 'returns true when the current player completes a row' do
+      # Simulate a winning condition for player1 (X)
+      game.board.update_cell(0, 'X')
+      game.board.update_cell(1, 'X')
+      game.board.update_cell(2, 'X')
+
+      expect(game.win_condition_met?).to be(true)
+    end
+
+    it 'returns true when the current player completes a column' do
+      game.board.update_cell(0, 'X')
+      game.board.update_cell(3, 'X')
+      game.board.update_cell(6, 'X')
+
+      expect(game.win_condition_met?).to be(true)
+    end
+
+    it 'returns true when the current player completes a diagonal' do
+      game.board.update_cell(0, 'X')
+      game.board.update_cell(4, 'X')
+      game.board.update_cell(8, 'X')
+
+      expect(game.win_condition_met?).to be(true)
+    end
+
+    it 'returns false when the current player has not completed a winning combination' do
+      # No winning condition
+      game.board.update_cell(0, 'X')
+      game.board.update_cell(1, 'O')
+      game.board.update_cell(2, 'X')
+
+      expect(game.win_condition_met?).to be(false)
+    end
+  end
+end

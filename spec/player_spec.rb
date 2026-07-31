@@ -1,7 +1,9 @@
+# frozen_string_literal: true
+
 require_relative '../lib/player'
 
 describe Player do
-  let(:player) { Player.new('name', 'marker') }
+  let(:player) { described_class.new('name', 'marker') }
 
   describe '#initialize' do
     it 'initializes with a name and marker' do

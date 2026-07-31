@@ -5,3 +5,6 @@ source 'https://rubygems.org'
 # gem "rails"
 
 gem 'rubocop', '~> 1.81'
+gem 'rubocop-rspec', require: false
+gem 'rspec'
+

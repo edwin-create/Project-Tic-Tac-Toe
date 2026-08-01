@@ -5,7 +5,7 @@ describe Game do
   let(:game) { described_class.new }
 
   describe '#initialize' do
-    it 'initializes the game correctly' do # rubocop:disable RSpec/MultipleExpectations
+    it 'initializes the game correctly' do # rubocop:disable RSpec/MultipleExpectations,RSpec/ExampleLength
       expect(game.player1).to be_a(Player)
       expect(game.player1.name).to eq('Player 1')
       expect(game.player1.marker).to eq('X')
@@ -67,6 +67,26 @@ describe Game do
       game.board.update_cell(2, 'X')
 
       expect(game.win_condition_met?).to be(false)
+    end
+  end
+
+  describe '#draw?' do
+    it 'returns true when the board is full and no player has won' do
+      # Arrange
+      allow(game).to receive(:win_condition_met?).and_return(false)
+      allow(game.board).to receive(:grid_full?).and_return(true)
+      # Act and Assert
+      expect(game.draw?).to be(true)
+    end
+  end
+
+  describe '#fetch_player_input' do
+    it 'returns the correct index for a valid move' do
+      allow(game).to receive(:gets).and_return("5\n")
+      allow(game.current_player).to receive(:player_move)
+      allow(game.board).to receive(:valid_move?).with(4).and_return(true)
+
+      expect(game.fetch_player_input).to eq(4)
     end
   end
 end
